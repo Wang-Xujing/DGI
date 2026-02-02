@@ -10,7 +10,7 @@ DGI is a novel framework designed to resolve the two intrinsic conflicts in Gene
 
 * **End-to-End Structural Unification**: DGI replaces non-differentiable argmax operations with Gumbel-Softmax relaxation (Soft Teacher Forcing), establishing a fully differentiable pathway from the retrieval objective to the item encoder.
 * **Symmetric Weight Sharing**: The framework enforces strict alignment between the indexing space and retrieval space by sharing parameters between the quantizer codebooks and the decoder classifier.
-* [cite_start]**Isotropic Geometric Optimization**: By replacing dot-product logits with Scaled Cosine similarity on a unit hypersphere, DGI decouples popularity bias from semantic relevance, significantly improving long-tail item recall.
+  **Isotropic Geometric Optimization**: By replacing dot-product logits with Scaled Cosine similarity on a unit hypersphere, DGI decouples popularity bias from semantic relevance, significantly improving long-tail item recall.
 
 ## 📂 Repository Structure
 
@@ -78,9 +78,7 @@ python scripts/test.py \
 
 Extensive experiments on **AOL4PS** and **AE-PV** demonstrate that DGI consistently outperforms competitive sparse, dense, and generative baselines.
 
-* 
-**Robustness**: DGI exhibits superior performance in long-tail scenarios (Zero-shot/Cold-start buckets) by breaking the popularity feedback loop.
+* **Robustness**: DGI exhibits superior performance in long-tail scenarios (Zero-shot/Cold-start buckets) by breaking the popularity feedback loop.
 
 
-* 
-**Stability**: Soft Gradient Flow (via Gumbel-Softmax) ensures smooth gradient magnitude variance compared to the unstable Straight-Through Estimator (STE) baselines.
+* **Stability**: Soft Gradient Flow (via Gumbel-Softmax) ensures smooth gradient magnitude variance compared to the unstable Straight-Through Estimator (STE) baselines.
