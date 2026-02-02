@@ -5,13 +5,6 @@
 DGI is a novel framework designed to resolve the two intrinsic conflicts in Generative Retrieval (GR): the **Optimization Conflict** (gradient blockage due to discrete indexing) and the **Geometric Conflict** (Hubness problems caused by unnormalized inner-product objectives).
 
 
-
-## 🌟 Core Contributions
-
-* **End-to-End Structural Unification**: DGI replaces non-differentiable argmax operations with Gumbel-Softmax relaxation (Soft Teacher Forcing), establishing a fully differentiable pathway from the retrieval objective to the item encoder.
-* **Symmetric Weight Sharing**: The framework enforces strict alignment between the indexing space and retrieval space by sharing parameters between the quantizer codebooks and the decoder classifier.
-  **Isotropic Geometric Optimization**: By replacing dot-product logits with Scaled Cosine similarity on a unit hypersphere, DGI decouples popularity bias from semantic relevance, significantly improving long-tail item recall.
-
 ## 📂 Repository Structure
 
 ```text
