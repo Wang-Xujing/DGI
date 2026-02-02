@@ -19,15 +19,15 @@ DGI/
 │   └── utils/      
 ├── requirements.txt
 └── README.md
-
+```
 ## 🚀 Getting Started
 
 ### 1. Requirements
 Install the dependencies using the provided requirements file: 
 ```bash
 pip install -r requirements.txt
-
 ```
+
 
 ### 2. Data Preparation
 
