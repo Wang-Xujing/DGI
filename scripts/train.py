@@ -7,7 +7,6 @@ from torch.utils.data import DataLoader
 from torch.nn.parallel import DistributedDataParallel as DDP
 from transformers import T5Tokenizer, get_linear_schedule_with_warmup
 
-# 将 src 目录加入路径
 sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'src'))
 
 from dgi_gr.models.retriever import DGIModel
