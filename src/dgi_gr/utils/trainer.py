@@ -1,7 +1,6 @@
 import torch
 import torch.nn.functional as F
 from torch.utils.data import DataLoader
-from tqdm import tqdm
 from sklearn.cluster import MiniBatchKMeans
 import numpy as np
 from .distributed import is_main_process
@@ -21,7 +20,7 @@ class DGITrainer:
         raw_model = self.model.module if hasattr(self.model, "module") else self.model
         all_z_base = []
         with torch.no_grad():
-            for batch in tqdm(dataloader, desc="Collecting Z_base"):
+            for batch in dataloader:
                 t_ids = batch['target_ids'].to(self.device)
                 t_mask = batch['target_mask'].to(self.device)
                 z_base = raw_model.get_z_base(t_ids, t_mask)
@@ -57,9 +56,7 @@ class DGITrainer:
 
     def train_epoch(self, dataloader, epoch):
         self.model.train()
-        pbar = tqdm(dataloader, desc=f"Epoch {epoch}", disable=not is_main_process())
-        
-        for batch in pbar:
+        for batch in dataloader:
             t_ids = batch['target_ids'].to(self.device)
             t_mask = batch['target_mask'].to(self.device)
             q_ids = batch['query_ids'].to(self.device)

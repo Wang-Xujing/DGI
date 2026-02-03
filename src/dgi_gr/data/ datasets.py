@@ -3,7 +3,6 @@ import json
 import pandas as pd
 import torch
 from torch.utils.data import Dataset
-from tqdm import tqdm
 from collections import defaultdict
 
 class AOLDataProcessor:
@@ -21,7 +20,7 @@ class AOLDataProcessor:
         user_histories = defaultdict(list)
         all_samples = []
 
-        for _, row in tqdm(data_df.iterrows(), total=len(data_df), desc="Processing Samples"):
+        for _, row in data_df.iterrows():
             q_text = query_mapping.get(row['QueryIndex'], '')
             t_title = doc_mapping.get(row['DocIndex'], '')
             

@@ -5,7 +5,6 @@ import torch
 import torch.nn.functional as F
 from torch.utils.data import DataLoader
 from transformers import T5Tokenizer
-from tqdm import tqdm
 import json
 import math
 import time
@@ -53,7 +52,7 @@ def run_evaluation(args):
     all_item_embeddings = torch.zeros(len(sorted_items), model.hidden_size)
     
     with torch.no_grad():
-        for batch in tqdm(item_loader, desc="Encoding Items"):
+        for batch in item_loader:
             ids, mask = batch['ids'].to(device), batch['mask'].to(device)
             z_base = model.get_z_base(ids, mask)
             _, codes = model.rq_vae(z_base)
@@ -71,7 +70,7 @@ def run_evaluation(args):
     total_samples = 0
     
     with torch.no_grad():
-        for batch in tqdm(dataloader, desc="Evaluating"):
+        for batch in dataloader:
             q_ids, q_mask = batch['query_ids'].to(device), batch['query_mask'].to(device)
             target_texts = batch['target_text']
             q_emb = model.get_z_base(q_ids, q_mask).cpu()
